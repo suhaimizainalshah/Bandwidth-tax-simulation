@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scarcity in Play: The Bandwidth Tax Simulation</title>
+    <meta name="description" content="An interactive simulation of the daily trade-offs faced by Singapore's lowest-income families, built around Kolb's experiential learning cycle. Inspired by MSc studies in International Social and Public Policy at LSE.">
+    <meta name="theme-color" content="#fcfcf9">
+    <meta property="og:title" content="Scarcity in Play: The Bandwidth Tax Simulation">
+    <meta property="og:description" content="Three everyday situations, a timer, and four moments of reflection: what does financial stress do to decision-making? An interactive simulation for workshops, classrooms and policy audiences.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/banner.png">
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="apple-touch-icon" href="assets/icon-180.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <header class="site-header">
+        <a class="brand" href="#welcome-screen" data-action="go-welcome">
+            <img src="assets/logo.svg" width="36" height="36" alt="" aria-hidden="true">
+            <span class="brand-text"><strong>Scarcity in Play</strong><span>The Bandwidth Tax Simulation</span></span>
+        </a>
+        <button type="button" class="theme-toggle" id="theme-toggle" data-action="toggle-theme" aria-label="Switch to dark mode" aria-pressed="false">
+            <span aria-hidden="true" id="theme-toggle-icon">☾</span><span id="theme-toggle-text">Dark</span>
+        </button>
+    </header>
+
+    <main id="main" class="container">
+        <noscript><p class="card card__body">This simulation needs JavaScript. Please enable it and reload the page.</p></noscript>
+
+        <!-- Welcome Screen -->
+        <section id="welcome-screen" class="game-screen" aria-labelledby="welcome-title">
+            <div class="welcome-content">
+<figure class="rochor-hero">
+<svg class="rochor-art" viewBox="0 0 1200 340" role="img" aria-label="Stylised drawing of Rochor Centre, four colourful public housing blocks in Singapore" preserveAspectRatio="xMidYMid meet">
+<rect x="0" y="318" width="1200" height="22" fill="#d8d2c4"/>
+<g><rect x="50" y="70" width="240" height="248" fill="#cf4a38"/>
+<rect x="50" y="70" width="240" height="8" fill="#a83a2c"/>
+<rect x="50" y="292" width="240" height="26" fill="#a83a2c"/>
+<rect x="276" y="70" width="14" height="248" fill="#000000" opacity="0.10"/>
+<rect class="rochor-window" x="66.0" y="90.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="102.8" y="90.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="139.6" y="90.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:4.3s" x="176.4" y="90.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="213.2" y="90.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="250.0" y="90.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="66.0" y="112.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="102.8" y="112.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="139.6" y="112.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="176.4" y="112.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="213.2" y="112.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="250.0" y="112.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="66.0" y="134.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="102.8" y="134.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="139.6" y="134.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="176.4" y="134.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="213.2" y="134.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="250.0" y="134.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="66.0" y="156.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="102.8" y="156.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="139.6" y="156.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="176.4" y="156.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="213.2" y="156.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="250.0" y="156.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="66.0" y="178.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="102.8" y="178.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="139.6" y="178.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="176.4" y="178.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="213.2" y="178.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="250.0" y="178.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="66.0" y="200.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="102.8" y="200.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="139.6" y="200.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:5.6s" x="176.4" y="200.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="213.2" y="200.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:1.8s" x="250.0" y="200.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="66.0" y="222.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="102.8" y="222.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:5.2s" x="139.6" y="222.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:4.4s" x="176.4" y="222.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:1.8s" x="213.2" y="222.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="250.0" y="222.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="66.0" y="244.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="102.8" y="244.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="139.6" y="244.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="176.4" y="244.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="213.2" y="244.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="250.0" y="244.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="66.0" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="102.8" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="139.6" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:4.3s" x="176.4" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="213.2" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="250.0" y="266.0" width="24" height="14" rx="1.5"/>
+</g>
+<g><rect x="330" y="45" width="240" height="273" fill="#2f6fb2"/>
+<rect x="330" y="45" width="240" height="8" fill="#245a8f"/>
+<rect x="330" y="292" width="240" height="26" fill="#245a8f"/>
+<rect x="556" y="45" width="14" height="273" fill="#000000" opacity="0.10"/>
+<rect class="rochor-window lit" style="--d:1.3s" x="346.0" y="65.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="382.8" y="65.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="419.6" y="65.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:2.1s" x="456.4" y="65.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="493.2" y="65.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="530.0" y="65.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:5.4s" x="346.0" y="90.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="382.8" y="90.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:1.2s" x="419.6" y="90.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="456.4" y="90.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="493.2" y="90.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:2.0s" x="530.0" y="90.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="346.0" y="115.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="382.8" y="115.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:1.8s" x="419.6" y="115.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:4.7s" x="456.4" y="115.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="493.2" y="115.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="530.0" y="115.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:4.4s" x="346.0" y="140.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:4.7s" x="382.8" y="140.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:4.2s" x="419.6" y="140.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="456.4" y="140.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="493.2" y="140.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="530.0" y="140.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="346.0" y="165.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="382.8" y="165.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="419.6" y="165.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="456.4" y="165.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="493.2" y="165.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:0.6s" x="530.0" y="165.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="346.0" y="190.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="382.8" y="190.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="419.6" y="190.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="456.4" y="190.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="493.2" y="190.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="530.0" y="190.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:4.5s" x="346.0" y="215.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="382.8" y="215.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="419.6" y="215.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="456.4" y="215.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="493.2" y="215.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="530.0" y="215.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:1.6s" x="346.0" y="240.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="382.8" y="240.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="419.6" y="240.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="456.4" y="240.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="493.2" y="240.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="530.0" y="240.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="346.0" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:3.1s" x="382.8" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="419.6" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="456.4" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="493.2" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="530.0" y="266.0" width="24" height="14" rx="1.5"/>
+</g>
+<g><rect x="610" y="85" width="240" height="233" fill="#4a9e6d"/>
+<rect x="610" y="85" width="240" height="8" fill="#3a7d57"/>
+<rect x="610" y="292" width="240" height="26" fill="#3a7d57"/>
+<rect x="836" y="85" width="14" height="233" fill="#000000" opacity="0.10"/>
+<rect class="rochor-window" x="626.0" y="105.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="662.8" y="105.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:2.9s" x="699.6" y="105.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="736.4" y="105.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="773.2" y="105.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="810.0" y="105.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="626.0" y="125.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="662.8" y="125.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="699.6" y="125.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="736.4" y="125.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="773.2" y="125.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="810.0" y="125.1" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="626.0" y="145.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="662.8" y="145.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="699.6" y="145.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="736.4" y="145.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="773.2" y="145.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="810.0" y="145.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="626.0" y="165.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="662.8" y="165.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:1.8s" x="699.6" y="165.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="736.4" y="165.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="773.2" y="165.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="810.0" y="165.4" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="626.0" y="185.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="662.8" y="185.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="699.6" y="185.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="736.4" y="185.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="773.2" y="185.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="810.0" y="185.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="626.0" y="205.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="662.8" y="205.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="699.6" y="205.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:0.1s" x="736.4" y="205.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="773.2" y="205.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="810.0" y="205.6" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="626.0" y="225.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="662.8" y="225.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="699.6" y="225.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="736.4" y="225.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="773.2" y="225.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="810.0" y="225.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="626.0" y="245.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="662.8" y="245.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="699.6" y="245.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="736.4" y="245.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="773.2" y="245.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="810.0" y="245.9" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="626.0" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="662.8" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="699.6" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="736.4" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="773.2" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="810.0" y="266.0" width="24" height="14" rx="1.5"/>
+</g>
+<g><rect x="890" y="60" width="240" height="258" fill="#e3a008"/>
+<rect x="890" y="60" width="240" height="8" fill="#b57f06"/>
+<rect x="890" y="292" width="240" height="26" fill="#b57f06"/>
+<rect x="1116" y="60" width="14" height="258" fill="#000000" opacity="0.10"/>
+<rect class="rochor-window" x="906.0" y="80.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="942.8" y="80.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="979.6" y="80.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1016.4" y="80.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1053.2" y="80.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1090.0" y="80.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="906.0" y="103.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="942.8" y="103.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="979.6" y="103.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1016.4" y="103.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1053.2" y="103.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1090.0" y="103.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="906.0" y="126.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="942.8" y="126.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="979.6" y="126.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1016.4" y="126.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1053.2" y="126.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1090.0" y="126.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="906.0" y="149.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="942.8" y="149.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="979.6" y="149.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:5.0s" x="1016.4" y="149.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1053.2" y="149.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:0.6s" x="1090.0" y="149.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="906.0" y="173.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="942.8" y="173.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="979.6" y="173.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:4.9s" x="1016.4" y="173.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1053.2" y="173.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1090.0" y="173.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="906.0" y="196.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="942.8" y="196.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="979.6" y="196.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1016.4" y="196.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1053.2" y="196.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1090.0" y="196.2" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="906.0" y="219.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="942.8" y="219.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="979.6" y="219.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1016.4" y="219.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1053.2" y="219.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1090.0" y="219.5" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="906.0" y="242.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:2.8s" x="942.8" y="242.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="979.6" y="242.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1016.4" y="242.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1053.2" y="242.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1090.0" y="242.8" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="906.0" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="942.8" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="979.6" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1016.4" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window lit" style="--d:2.3s" x="1053.2" y="266.0" width="24" height="14" rx="1.5"/>
+<rect class="rochor-window" x="1090.0" y="266.0" width="24" height="14" rx="1.5"/>
+</g>
+</svg>
+<figcaption>Rochor Centre, Singapore — four colourful public housing blocks, home to hundreds of families. The simulation is set in this everyday density: ordinary blocks, extraordinary trade-offs.</figcaption>
+</figure>
+                            <h1 id="welcome-title" tabindex="-1">Scarcity in Play</h1>
+                <p class="lead">Explore the daily trade-offs faced by Singapore's B10 families — the bottom 10% of households by income — through an interactive simulation</p>
+
+                <div class="intro-card card">
+                    <div class="card__body">
+                        <h2 class="t-3">What is the Bandwidth Tax?</h2>
+                        <p>Research by Sendhil Mullainathan and Eldar Shafir (<em>Scarcity: Why Having Too Little Means So Much</em>, 2013) shows that financial stress consumes mental resources, making it harder to make optimal decisions. This 'bandwidth tax' affects cognitive capacity and can trap families in cycles of difficult choices.</p>
+                        <p class="b10-note"><strong>B10</strong> means the bottom 10% of households by income in Singapore.</p>
+                    </div>
+                </div>
+
+                <div class="how-it-works" aria-labelledby="how-title">
+                    <h2 id="how-title" class="t-3">How it works</h2>
+                    <ol class="how-steps">
+                        <li><strong>Decide</strong><span>Face three everyday situations, each with a timer.</span></li>
+                        <li><strong>Reflect</strong><span>After each one, move through four short prompts based on Kolb's learning cycle.</span></li>
+                        <li><strong>Discuss</strong><span>Compare perspectives and find real support in Singapore.</span></li>
+                    </ol>
+                </div>
+
+                <div class="game-info">
+                    <p><strong>Time:</strong> about 10 to 15 minutes</p>
+                    <p><strong>Learning approach:</strong> Kolb's experiential learning cycle (experience, observe, connect to ideas, experiment)</p>
+                    <p class="disclaimer">This simulation simplifies complex realities. It aims to build understanding, not perpetuate stereotypes. You can skip any reflection question.</p>
+                </div>
+
+                <button class="btn btn--primary btn--lg" data-action="start">Begin Simulation</button>
+            </div>
+        </section>
+
+        <!-- Family Selection Screen -->
+        <section id="family-selection" class="game-screen hidden" aria-labelledby="family-title">
+            <h1 id="family-title" class="t-2" tabindex="-1">Choose Your Family Scenario</h1>
+            <p>Select a family situation to personalise your experience:</p>
+
+            <div class="family-options" role="radiogroup" aria-labelledby="family-title">
+                <div class="family-card card" data-family="single_parent" role="radio" aria-checked="false" tabindex="0">
+                    <div class="card__body">
+                        <h2 class="t-4">Single Parent</h2>
+                        <p>Managing alone with two children while working part-time</p>
+                        <div class="starting-resources">
+                            <span class="resource">💰 $200</span>
+                            <span class="resource">⚡ 60% Energy</span>
+                            <span class="resource">🤝 Limited Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="family-card card" data-family="elderly_care" role="radio" aria-checked="false" tabindex="0">
+                    <div class="card__body">
+                        <h2 class="t-4">Sandwich Generation</h2>
+                        <p>Caring for aging parents while raising teenagers</p>
+                        <div class="starting-resources">
+                            <span class="resource">💰 $300</span>
+                            <span class="resource">⚡ 50% Energy</span>
+                            <span class="resource">🤝 Some Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="family-card card" data-family="large_family" role="radio" aria-checked="false" tabindex="0">
+                    <div class="card__body">
+                        <h2 class="t-4">Large Family</h2>
+                        <p>Two parents with four children in rental housing</p>
+                        <div class="starting-resources">
+                            <span class="resource">💰 $250</span>
+                            <span class="resource">⚡ 55% Energy</span>
+                            <span class="resource">🤝 Moderate Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn--secondary" data-action="back-welcome">Back</button>
+                <button class="btn btn--primary btn--lg" id="family-continue-btn" data-action="continue-family" disabled aria-describedby="family-hint">Continue to Scenarios</button>
+            </div>
+            <p class="hint" id="family-hint">Choose a family to continue.</p>
+        </section>
+
+        <!-- Game Play Screen -->
+        <section id="gameplay" class="game-screen hidden" aria-labelledby="scenario-title">
+            <div class="game-header">
+                <p class="scenario-count" id="scenario-count"></p>
+                <div class="progress-bar" role="progressbar" aria-label="Scenario progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="scenario-info">
+                    <h1 id="scenario-title" class="t-2" tabindex="-1"></h1>
+                    <p id="scenario-description"></p>
+                </div>
+            </div>
+
+            <div class="resource-panel" aria-label="Your family's resources">
+                <div class="resource-item">
+                    <span class="resource-label">Money</span>
+                    <span id="money-display" class="resource-value">$0</span>
+                </div>
+                <div class="resource-item">
+                    <span class="resource-label" id="stress-label">Stress</span>
+                    <div class="stress-bar" role="meter" aria-labelledby="stress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="stress-meter">
+                        <div id="stress-fill" class="stress-fill"></div>
+                    </div>
+                    <span id="stress-text" class="resource-value">0%</span>
+                </div>
+                <div class="resource-item">
+                    <span class="resource-label">Energy</span>
+                    <span id="energy-display" class="resource-value">0%</span>
+                </div>
+                <div class="resource-item">
+                    <span class="resource-label">Time left</span>
+                    <span id="timer-display" class="resource-value timer" role="timer" aria-live="off">0s</span>
+                </div>
+            </div>
+
+            <div id="carry-forward" class="carry-forward hidden"></div>
+
+            <div class="scenario-content">
+                <div class="situation-card card">
+                    <div class="card__body">
+                        <h2 class="card-heading">Situation</h2>
+                        <p id="situation-text"></p>
+                    </div>
+                </div>
+
+                <div class="decisions-panel">
+                    <h2 class="card-heading" id="decision-heading">What do you do?</h2>
+                    <div id="decision-options" class="decision-options" role="group" aria-labelledby="decision-heading"></div>
+                    <div id="feedback-area" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reflection Screen (Kolb's cycle) -->
+        <section id="reflection" class="game-screen hidden" aria-labelledby="reflection-title">
+            <div class="reflection-header">
+                <p class="reflection-context" id="reflection-context"></p>
+                <h1 id="reflection-title" class="t-2" tabindex="-1">Reflect on what happened</h1>
+
+                <ol class="kolb-stepper" id="kolb-stepper" aria-label="Kolb's experiential learning cycle, four stages">
+                    <li data-stage="concrete_experience"><span class="kolb-dot" aria-hidden="true">1</span><span class="kolb-name">Experience</span><span class="kolb-verb">Feel</span></li>
+                    <li data-stage="reflective_observation"><span class="kolb-dot" aria-hidden="true">2</span><span class="kolb-name">Observe</span><span class="kolb-verb">Watch</span></li>
+                    <li data-stage="abstract_conceptualization"><span class="kolb-dot" aria-hidden="true">3</span><span class="kolb-name">Conceptualise</span><span class="kolb-verb">Think</span></li>
+                    <li data-stage="active_experimentation"><span class="kolb-dot" aria-hidden="true">4</span><span class="kolb-name">Experiment</span><span class="kolb-verb">Do</span></li>
+                </ol>
+                <p class="kolb-loop" id="kolb-loop"></p>
+            </div>
+
+            <div class="reflection-content">
+                <div class="reflection-stage">
+                    <p class="kolb-stage-label" id="kolb-stage-label"></p>
+                    <h2 id="reflection-stage-title" class="t-3"></h2>
+
+                    <div class="reflection-question card">
+                        <div class="card__body">
+                            <p class="choice-recap" id="choice-recap"></p>
+                            <label class="reflection-prompt" id="reflection-question-text" for="reflection-answer"></label>
+                            <p class="kolb-cue" id="kolb-cue"></p>
+
+                            <div class="starter-block">
+                                <p class="mini-label" id="starter-label">Sentence starters (tap to add)</p>
+                                <div class="starter-chips" id="starter-chips" role="group" aria-labelledby="starter-label"></div>
+                            </div>
+
+                            <textarea id="reflection-answer" class="form-control" rows="5" aria-describedby="kolb-stage-label kolb-cue" placeholder="Write a sentence or two. There are no right answers."></textarea>
+
+                            <div class="keyword-block">
+                                <p class="mini-label" id="keyword-label">Words to think with</p>
+                                <ul class="keyword-list" id="keyword-list" aria-labelledby="keyword-label"></ul>
+                            </div>
+
+                            <details class="more-prompts" id="more-prompts">
+                                <summary>More questions to consider</summary>
+                                <ul id="more-prompts-list"></ul>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reflection-navigation">
+                    <button class="btn btn--secondary" data-action="prev-stage" id="prev-reflection">Previous</button>
+                    <button class="btn btn--outline" data-action="skip-stage" id="skip-stage">Skip this question</button>
+                    <button class="btn btn--primary" data-action="next-stage" id="next-reflection">Next</button>
+                </div>
+                <p class="skip-all"><button class="link-btn" data-action="skip-reflection">Skip all reflection for this scenario</button></p>
+            </div>
+        </section>
+
+        <!-- Educational Content Screen -->
+        <section id="educational-content" class="game-screen hidden" aria-labelledby="edu-title">
+            <h1 id="edu-title" class="t-2" tabindex="-1">Understanding the Research</h1>
+
+            <div class="educational-cards">
+                <div class="education-card card">
+                    <div class="card__body">
+                        <h2 class="t-4">The Bandwidth Tax</h2>
+                        <p>Research by Mullainathan and Shafir shows that financial stress consumes mental resources, making it harder to make optimal decisions. This 'bandwidth tax' affects cognitive capacity and can trap families in cycles of difficult choices.</p>
+                    </div>
+                </div>
+
+                <div class="education-card card">
+                    <div class="card__body">
+                        <h2 class="t-4">Self-Determination Theory</h2>
+                        <p>Self-Determination Theory identifies three basic psychological needs: autonomy (feeling in control), competence (feeling capable), and relatedness (feeling connected). Poverty can undermine all three.</p>
+                    </div>
+                </div>
+
+                <div class="education-card card">
+                    <div class="card__body">
+                        <h2 class="t-4">Positive Youth Development</h2>
+                        <p>The 40 Developmental Assets framework shows that young people need both external supports (family, community) and internal strengths (commitment, values) to thrive.</p>
+                    </div>
+                </div>
+
+                <div class="education-card card">
+                    <div class="card__body">
+                        <h2 class="t-4">Singapore Context</h2>
+                        <p>Singapore's ComLink+ programme recognises that families need both financial support and empowerment to break cycles of disadvantage.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insights-summary">
+                <h2 class="t-3">Your Experience Summary</h2>
+                <div id="experience-summary" class="card">
+                    <div class="card__body">
+                        <p>Your decisions across the scenarios show the complex trade-offs B10 families face daily. Each one is followed by what you wrote as you moved around Kolb's cycle.</p>
+                        <div id="decision-patterns"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn--primary" data-action="show-multiplayer">Explore Multiplayer Discussions</button>
+        </section>
+
+        <!-- Multiplayer Discussion Screen -->
+        <section id="multiplayer" class="game-screen hidden" aria-labelledby="mp-title">
+            <div class="multiplayer-header">
+                <h1 id="mp-title" class="t-2" tabindex="-1">Collaborative Learning &amp; Discussion</h1>
+                <figure class="media-figure">
+                    <img src="assets/multiplayer_session.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                         alt="Four people of different backgrounds gather around a laptop and a monitor titled 'Family Support Strategies', in the middle of an animated discussion."
+                         class="multiplayer-image">
+                    <figcaption>Each person at the table sees the same family differently. The next activity asks you to speak from one of those seats.</figcaption>
+                </figure>
+            </div>
+
+            <div class="stakeholder-perspectives">
+                <h2 class="t-3">Stakeholder Perspectives</h2>
+                <div class="perspective-cards">
+                    <div class="perspective-card card">
+                        <div class="card__body">
+                            <h3 class="t-4">🏫 Educator's View</h3>
+                            <p>"Children from B10 families often arrive at school stressed, affecting their learning capacity. How can schools better support these students?"</p>
+                            <div class="discussion-prompt">
+                                <strong>Discuss:</strong> What classroom strategies could help?
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perspective-card card">
+                        <div class="card__body">
+                            <h3 class="t-4">👨‍⚕️ Social Worker's View</h3>
+                            <p>"Families need both immediate support and long-term empowerment. Crisis intervention alone isn't enough."</p>
+                            <div class="discussion-prompt">
+                                <strong>Discuss:</strong> How can support services be more holistic?
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perspective-card card">
+                        <div class="card__body">
+                            <h3 class="t-4">🏛️ Policy Maker's View</h3>
+                            <p>"We need evidence-based interventions that address root causes, not just symptoms of poverty."</p>
+                            <div class="discussion-prompt">
+                                <strong>Discuss:</strong> What policy changes would make the biggest difference?
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perspective-card card">
+                        <div class="card__body">
+                            <h3 class="t-4">🏘️ Community Member's View</h3>
+                            <p>"Neighbours and local organisations can provide crucial informal support networks."</p>
+                            <div class="discussion-prompt">
+                                <strong>Discuss:</strong> How can communities better support B10 families?
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collaborative-solutions">
+                <h2 class="t-3">Collaborative Solution Development</h2>
+                <div class="solution-workshop card">
+                    <div class="card__body">
+                        <p><strong>Workshop Question:</strong> Based on your gameplay experience and the different stakeholder perspectives, what integrated solutions could help break the cycle of bandwidth tax for B10 families?</p>
+                        <div class="solution-categories">
+                            <div class="solution-category">
+                                <h3 class="t-5">🛡️ Preventive Measures</h3>
+                                <ul>
+                                    <li>Early intervention programs</li>
+                                    <li>Financial literacy education</li>
+                                    <li>Community support networks</li>
+                                </ul>
+                            </div>
+                            <div class="solution-category">
+                                <h3 class="t-5">🚨 Crisis Support</h3>
+                                <ul>
+                                    <li>Emergency assistance funds</li>
+                                    <li>Flexible childcare options</li>
+                                    <li>Mental health resources</li>
+                                </ul>
+                            </div>
+                            <div class="solution-category">
+                                <h3 class="t-5">🌱 Long-term Empowerment</h3>
+                                <ul>
+                                    <li>Skills development programmes</li>
+                                    <li>Asset building initiatives</li>
+                                    <li>Policy advocacy</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-actions">
+                <button class="btn btn--primary" data-action="show-resources">View Support Resources</button>
+                <button class="btn btn--secondary" data-action="restart">Play Again</button>
+            </div>
+        </section>
+
+        <!-- Support Resources Screen -->
+        <section id="support-resources" class="game-screen hidden" aria-labelledby="res-title">
+            <h1 id="res-title" class="t-2" tabindex="-1">Real Support Resources in Singapore</h1>
+
+            <div class="resources-grid">
+                <div class="resource-card card">
+                    <div class="card__body">
+                        <h2 class="t-4">ComCare</h2>
+                        <p>Singapore's social assistance scheme providing financial and social support. Apply online via SupportGoWhere, the official government support portal.</p>
+                        <a href="https://supportgowhere.life.gov.sg/" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Apply on SupportGoWhere<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                </div>
+
+                <div class="resource-card card">
+                    <div class="card__body">
+                        <h2 class="t-4">Family Service Centres</h2>
+                        <p>Professional counselling and support services in your neighbourhood. There are 50 centres in HDB towns across Singapore.</p>
+                        <a href="https://www.msf.gov.sg/article/programmes/Family-Service-Centres" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Find Centre<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                </div>
+
+                <div class="resource-card card">
+                    <div class="card__body">
+                        <h2 class="t-4">ComLink+</h2>
+                        <p>Holistic support combining assistance with capability building, with a dedicated family coach journeying with each family.</p>
+                        <a href="https://www.msf.gov.sg/media-room/article/msf-committee-of-supply-2024-empowering-all-families-to-achieve-their-aspirations" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">About ComLink+<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                </div>
+
+                <div class="resource-card card">
+                    <div class="card__body">
+                        <h2 class="t-4">SkillsFuture</h2>
+                        <p>Lifelong learning initiative to help upgrade skills and improve employment prospects.</p>
+                        <a href="https://www.skillsfuture.gov.sg" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Explore Courses<span class="sr-only"> on SkillsFuture (opens in a new tab)</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="emergency-contacts">
+                <h2 class="t-3">Emergency Contacts</h2>
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <strong>National mindline:</strong> 1771 (24 hours, call or WhatsApp)
+                    </div>
+                    <div class="contact-item">
+                        <strong>ComCare Call:</strong> 1800-222-0000
+                    </div>
+                    <div class="contact-item">
+                        <strong>SOS (Crisis Support):</strong> 1-767
+                    </div>
+                </div>
+            </div>
+
+            <div class="export-block">
+                <h2 class="t-3">Keep your reflections</h2>
+                <p class="privacy-note">Your answers stay on this device. Nothing is sent anywhere unless you choose to email it.</p>
+                <div class="btn-row">
+                    <button class="btn btn--outline" data-action="download-text">Download reflections (.txt)</button>
+                    <button class="btn btn--outline" data-action="download-json">Download data (.json)</button>
+                    <button class="btn btn--outline" data-action="print-summary">Print session summary</button>
+                    <button class="btn btn--outline" data-action="email">Email to Researcher</button>
+                </div>
+                <p class="export-status" id="export-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="final-message">
+                <p class="lead">Remember: Seeking help is a sign of strength, not weakness. Every family deserves support and the opportunity to thrive.</p>
+            </div>
+
+            <button class="btn btn--primary" data-action="restart">Play Again with Different Scenario</button>
+        </section>
+
+        <!-- Printable session summary (filled in on demand, shown only when printing) -->
+        <section id="print-summary" class="print-only" aria-hidden="true">
+            <h1>Scarcity in Play — session summary</h1>
+            <pre id="print-summary-body"></pre>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p><strong>Scarcity in Play: The Bandwidth Tax Simulation.</strong> Created by Suhaimi Bin Zainal Shah, inspired by MSc studies in International Social and Public Policy at the London School of Economics and Political Science. This is an independent project, not an LSE project.</p>
+        <p>Code under the MIT Licence; scenario and learning content under CC BY 4.0. Your answers stay on this device. <a href="https://suhaimizs.itch.io/the-b10-simulation">Play it on itch.io</a>.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
