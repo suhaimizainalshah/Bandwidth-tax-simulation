@@ -1551,3 +1551,56 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .rochor-window.lit { animation: none; opacity: 1; }
 }
+
+/* =====================================================================
+   v7 ADDITIONS
+   ===================================================================== */
+
+/* Debt meter: red only when money is actually owed */
+.debt-owed { color: var(--color-error) !important; }
+
+/* Plain-language money line under "What happened next" */
+.money-line {
+    font-weight: 600;
+    padding: var(--space-8) var(--space-12);
+    background: var(--color-surface);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+}
+
+/* Skip-all is a proper button now, not a quiet link */
+.skip-all { margin: var(--space-12) 0 0; }
+
+/* Floating jump buttons: one pair for the whole app, bottom-right.
+   Circular, 48px, using the app's button and surface tokens. Hidden until
+   the page has scrolled; the JS hides each arrow at its own end. */
+.jump-buttons {
+    position: fixed;
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+.jump-buttons[hidden] { display: none; }
+.jump-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    place-items: center;
+    padding: 0;
+}
+.jump-btn:hover { background: var(--color-secondary); }
+.jump-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.jump-btn[hidden] { display: none; }
+/* Clearance so the footer text never sits under the buttons at max scroll */
+.site-footer { padding-bottom: calc(var(--space-24) + 72px); }
