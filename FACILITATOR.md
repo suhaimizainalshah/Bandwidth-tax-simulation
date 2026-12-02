@@ -1,27 +1,29 @@
 # Facilitator's guide: Scarcity in Play
 
-A run-of-show for running *Scarcity in Play: The Bandwidth Tax Simulation* with a group. Total time: **35–50 minutes** (10–15 play, 20–30 debrief, 5 close).
+A run-of-show for running *Scarcity in Play: The Bandwidth Tax Simulation* with a group. Total time: **40–55 minutes** (15–20 play, 20–30 debrief, 5 close).
 
 ## Before the session
 
 - **Check the links.** Open the support-resources screen and click the four links (ComCare via SupportGoWhere, Family Service Centres, ComLink+, SkillsFuture). Services move; a dead link on that screen is worse than no link. The phone numbers on the screen are: ComCare 1800-222-0000, national mindline 1771, SOS 1-767.
 - **Decide the setup.** One device per player is best. If devices are scarce, put players in pairs or threes around one device and let them argue about each choice — the argument *is* the learning.
 - **Project the welcome screen** while people settle. It explains the idea in two sentences.
-- **Know the arc.** Three situations, each timed (90, 120 and 100 seconds), each followed by four short reflection prompts. Each situation starts with its own amount of money — the family's money for the week in the first, $30 until Monday in the second, $100 at the end of the month in the third. The three situations are separate moments, not one running budget, so the money meter resets at each situation. Then a research page, then stakeholder perspectives, then a collaborative solution workshop, then support resources.
+- **Know the arc.** Five situations, each timed (90, 120, 110, 110 and 100 seconds), each followed by four short reflection prompts. The money is one continuous budget: the family starts with $200, $250 or $300, and that is all they have until payday — it carries from one situation to the next, and every situation shows the live balance. **One debt rule:** if a choice costs more than the cash on hand, the rest goes on debt, and cash never goes below $0. Debt accumulates and shows in the resource panel. The final situation's four needs total $305, and the richest family starts with $300, so no player can cover everything even with perfect play — that is the point, not a bug. Then a research page, then stakeholder perspectives, then a collaborative solution workshop, then support resources.
 
 ## Opening (2 minutes)
 
 Say something like this, in your own words:
 
-> "For the next ten minutes you are a parent in a household with very little money, time or energy. You will face three ordinary situations. Each one is timed, and each choice costs something. There are no right answers. Afterwards we will talk about what it felt like, not about what you should have done."
+> "For the next fifteen minutes you are a parent in a household with very little money, time or energy. You will face five ordinary situations. Each one is timed, and each choice costs something. There are no right answers. Afterwards we will talk about what it felt like, not about what you should have done."
 
 Do not explain the bandwidth tax yet. Let them feel it first; the explanation lands harder afterwards.
 
-## During play (10–15 minutes)
+## During play (15–20 minutes)
 
 - **Do not help with the choices.** If someone asks what the "right" answer is, say there isn't one — that is the point.
 - **Watch the timer.** The timer is deliberately tight. When it runs out, the game records "no decision made" and stress rises. If that happens to someone, do not treat it as a failure. In the debrief, ask what it felt like to run out of time.
-- **Reflections are skippable.** Every prompt can be skipped, and a whole reflection can be skipped. Do not pressure anyone to write. The sentence starters and keywords are there for people who don't know where to begin.
+- **Watch the debt.** When a choice costs more than the cash on hand, the rest goes on debt and the game says so plainly ("You had $40. This cost $80, so $40 went on debt."). In the debrief, ask who noticed their debt climbing and whether it changed how they chose.
+- **Reflections are skippable.** Every prompt can be skipped, and a whole reflection can be skipped with the "Skip all reflection for this scenario" button. Do not pressure anyone to write. The sentence starters and keywords are there for people who don't know where to begin.
+- **Skipping has a trade-off.** Skipping loses the Kolb learning — the whole point of the reflection is to turn a felt decision into an insight and an experiment. If a group is skipping everything, ask them to do at least one stage per situation (the first, "what did it feel like", is the most valuable). Skipping is visible, not hidden: the export counts skipped prompts honestly, and the summary shows which reflections were skipped.
 - **The experiment carries forward.** After each situation, the last reflection prompt asks what the player would test or change. That answer is shown at the start of the next situation. Point this out if people miss it: the loop is the pedagogy.
 
 ## Debrief (20–30 minutes)

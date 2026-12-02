@@ -88,7 +88,6 @@ const gameData = {
             title: 'Morning Rush',
             description: "It's 7:30 AM and you need to get everyone ready for the day",
             timeLimit: 90,
-            startingMoney: null, // the family's money for the week (set when the family is chosen)
             situation: "Your alarm didn't go off. Your youngest child is sick and doesn't want to go to school. You have an important meeting at 9 AM that you can't miss, and the childcare centre just called to say they won't accept sick children today.",
             decisions: [
                 { text: 'Take sick child to work and hope they stay quiet', consequences: { stress: 15, work: -5, childWelfare: -10, money: 0 } },
@@ -108,8 +107,7 @@ const gameData = {
             title: 'Unexpected Crisis',
             description: 'A sudden emergency tests your ability to cope',
             timeLimit: 120,
-            startingMoney: 30, // what is left until payday on Monday
-            situation: "Your refrigerator just broke down and all your food for the week has spoiled. It's Friday evening, you get paid on Monday, and you have {money} left until then. The repair will cost $200, and no one can come until Monday, so that waits. This weekend is only about eating.",
+            situation: "Your refrigerator just broke down and all your food for the week has spoiled. It's Friday evening and you get paid on Monday. The repair will cost $200, and no one can come until Monday, so that waits. This weekend is only about eating, and you have {money} left until payday.",
             decisions: [
                 { text: 'Use credit card to buy takeaway for the weekend', consequences: { stress: 10, money: 0, health: -5, debt: 80 } },
                 { text: 'Visit food bank and eat minimally until Monday', consequences: { stress: 15, money: 0, health: -10, pride: -10 } },
@@ -117,10 +115,48 @@ const gameData = {
                 { text: "Skip meals and prioritise children's food only", consequences: { stress: 30, money: 0, health: -20, childWelfare: 5 } }
             ],
             kolb: {
-                concrete_experience: 'You chose to “{choice}”. What went through your mind when you read that you had {money} left until Monday?',
+                concrete_experience: 'You chose to “{choice}”. What went through your mind when you read that you had {money} left until payday?',
                 reflective_observation: 'Some costs here are not on any price tag: pride, health, debt, owing a favour. Which hidden costs did you notice in your choice, and in the options you passed over?',
                 abstract_conceptualization: 'How does fixing today\'s emergency crowd out planning for next week? Think about tunnelling, and the difference between a one-off shock and an ongoing squeeze.',
                 active_experimentation: 'What kind of safety net could turn a broken fridge into a small problem instead of a crisis (a savings buffer, an emergency fund, ComCare, neighbours)? What would you try or speak up for, and who needs to act?'
+            }
+        },
+        {
+            id: 'upskill_opportunity',
+            title: 'A Chance to Upskill',
+            description: 'A free course that still costs money to take',
+            timeLimit: 110,
+            situation: "A SkillsFuture course in logistics starts this Saturday — four Saturdays, and it could lead to a better-paying job. Your SkillsFuture Credit covers the course fee itself. But getting there costs money the credit will not pay: transport $40 for the month, two Saturday shifts you cannot work ($120 of lost pay), and childcare while you are in class ($60). That is $220 on top of a free course, and you have {money} left until payday.",
+            decisions: [
+                { text: 'Enrol and pay it all — transport, lost shifts and childcare', consequences: { stress: 15, work: 10, money: -220 } },
+                { text: 'Enrol, but bring your youngest along instead of paying for childcare', consequences: { stress: 20, childWelfare: -5, money: -160 } },
+                { text: 'Ask your boss for a shift swap so you lose no income', consequences: { stress: 10, socialDebt: 10, money: -100 } },
+                { text: 'Turn the course down — the money is needed now', consequences: { stress: 10, work: -5, money: 0 } }
+            ],
+            kolb: {
+                concrete_experience: 'You chose to “{choice}”. The course fee was free, but everything around it cost money. What did that feel like?',
+                reflective_observation: 'Look back at the four options. Which costs did you count, and which did you almost miss — transport, lost pay, childcare, a favour owed?',
+                abstract_conceptualization: 'SkillsFuture Credit pays the course fee, but not the costs of getting there. How does a scheme designed to help end up out of reach for the people who need it most? What does that say about how support is designed?',
+                active_experimentation: 'If you could change one thing about how training support works — the fee, the transport, the timing, the childcare — what would make a course like this genuinely reachable? Who would need to act?'
+            }
+        },
+        {
+            id: 'toothache',
+            title: 'A Toothache That Won\'t Wait',
+            description: 'A small health problem with a real price tag',
+            timeLimit: 110,
+            situation: "You woke up with a toothache. The CHAS dental clinic says a filling is needed: the clinic charges $90, and your CHAS Blue card pays $30 of it, so you pay $60. The clinic is across the island (transport $15) and you need half a day off work to get there ($50 of lost pay). That is $125 in all, and you have {money} left until payday.",
+            decisions: [
+                { text: 'Book the CHAS clinic and pay the $125', consequences: { stress: 10, health: 10, money: -125 } },
+                { text: 'Wait and see — painkillers for now', consequences: { stress: 15, health: -10, money: -10 } },
+                { text: 'Queue at the polyclinic dental service — cheaper, but the wait is weeks', consequences: { stress: 20, health: -5, money: -95 } },
+                { text: 'Ask relatives to lend you the money', consequences: { stress: 10, socialDebt: 15, health: 10, money: 0 } }
+            ],
+            kolb: {
+                concrete_experience: 'You chose to “{choice}”. What did it feel like to put a price on a toothache — your own pain against {money} left until payday?',
+                reflective_observation: 'CHAS paid $30 of the $90 filling, but the transport and the lost pay were yours. Which costs did the subsidy cover, and which did it leave to you?',
+                abstract_conceptualization: 'A subsidy that pays part of a fee but none of the costs around it still leaves the decision hard. Where else have you seen help that covers the headline cost but not the real one?',
+                active_experimentation: 'If you could change one thing about how dental help works — the subsidy, the clinic hours, the waiting list — what would make this visit easy instead of hard? Who would need to act?'
             }
         },
         {
@@ -128,7 +164,6 @@ const gameData = {
             title: 'Resource Allocation',
             description: 'You have limited resources and multiple needs',
             timeLimit: 100,
-            startingMoney: 100, // what is left at the end of the month
             situation: "It's end of month and you have {money} left. Your child needs new school shoes ($60), the electricity bill is overdue ($80), you need medication ($45), and you haven't bought groceries yet ($120 needed). That's $305 of needs against {money} — something has to wait.",
             decisions: [
                 { text: "Buy child's shoes first, they're being teased at school", consequences: { childWelfare: 10, money: -60, stress: 15 } },
@@ -145,9 +180,9 @@ const gameData = {
         }
     ],
     familyTypes: [
-        { id: 'single_parent', title: 'Single Parent', description: 'Managing alone with two children while working part-time', startingResources: { stress: 20, money: 200, energy: 60, support: 10 } },
-        { id: 'elderly_care', title: 'Sandwich Generation', description: 'Caring for aging parents while raising teenagers', startingResources: { stress: 30, money: 300, energy: 50, support: 15 } },
-        { id: 'large_family', title: 'Large Family', description: 'Two parents with four children in rental housing', startingResources: { stress: 25, money: 250, energy: 55, support: 20 } }
+        { id: 'single_parent', title: 'Single Parent', description: 'Managing alone with two children while working part-time', startingResources: { stress: 20, money: 200, energy: 60, support: 10, debt: 0 } },
+        { id: 'elderly_care', title: 'Sandwich Generation', description: 'Caring for aging parents while raising teenagers', startingResources: { stress: 30, money: 300, energy: 50, support: 15, debt: 0 } },
+        { id: 'large_family', title: 'Large Family', description: 'Two parents with four children in rental housing', startingResources: { stress: 25, money: 250, energy: 55, support: 20, debt: 0 } }
     ]
 };
 
@@ -165,7 +200,7 @@ function freshState() {
         family: null,
         scenarioIndex: 0,
         scenarioStartMoney: 0, // money at the start of the current situation (for {money} in prompts)
-        resources: { money: 0, stress: 0, energy: 100, support: 0 },
+        resources: { money: 0, stress: 0, energy: 100, support: 0, debt: 0 },
         decisions: [],          // one entry per scenario
         drafts: {},             // drafts[scenarioId][stageId] = { text, skipped }
         reflections: [],        // finished reflections, written in plain language
@@ -220,6 +255,7 @@ function showScreen(screenId, focusHeading = true) {
     void screen.offsetWidth;                       // restart the fade animation each time
     screen.classList.add('fade-in');
     window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+    updateJumpButtons();                                    // screens change the page height
     if (focusHeading) {
         const heading = screen.querySelector('[tabindex="-1"]');
         if (heading) heading.focus({ preventScroll: true });
@@ -231,6 +267,9 @@ function updateMeters() {
     const r = state.resources;
     byId('money-display').textContent = `$${r.money}`;
     byId('energy-display').textContent = `${r.energy}%`;
+    const debtEl = byId('debt-display');
+    debtEl.textContent = `$${r.debt || 0}`;
+    debtEl.classList.toggle('debt-owed', (r.debt || 0) > 0);
 
     const stress = Math.max(0, Math.min(100, r.stress));
     const fill = byId('stress-fill');
@@ -299,11 +338,10 @@ function startScenario() {
     const scenario = currentScenario();
     state.locked = false;
 
-    // Each situation starts with its own money: the family's money for the
-    // week in the first, $30 in the second, $100 in the third. The three
-    // situations are separate moments, not one running budget, so the meter
-    // always matches what the situation text says.
-    if (typeof scenario.startingMoney === 'number') state.resources.money = scenario.startingMoney;
+    // One continuous budget for the whole game: the money the family starts
+    // with is all they have until payday, and it carries from one situation
+    // to the next. The situation text uses {money} for the live balance, so
+    // the meter always matches what the situation says.
     state.scenarioStartMoney = state.resources.money;
 
     byId('scenario-title').textContent = scenario.title;
@@ -340,16 +378,50 @@ function startScenario() {
     startTimer(scenario.timeLimit);
 }
 
+/* The one debt rule, stated where players can see it (welcome screen):
+   if a choice costs more than the cash you have, the rest goes on debt.
+   Cash never goes below $0. Returns what actually happened, so the
+   feedback can state it plainly instead of repeating the nominal cost. */
 function applyConsequences(consequences) {
     const r = state.resources;
+    const cashBefore = r.money;
+    const debtBefore = r.debt || 0;
+    let debtAdded = 0;
+    let moneyCost = 0; // the cash cost the choice tried to impose, if any
     Object.entries(consequences).forEach(([key, value]) => {
-        if (key === 'money') r.money += value;
-        else if (key === 'stress') r.stress += value;
+        if (key === 'money') {
+            if (value < 0) {
+                moneyCost = -value;
+                const fromCash = Math.min(r.money, -value);
+                r.money -= fromCash;
+                debtAdded += (-value - fromCash);
+            } else {
+                r.money += value;
+            }
+        } else if (key === 'debt') {
+            debtAdded += value;
+        } else if (key === 'stress') r.stress += value;
         else if (key === 'health') r.energy += value;        // health shows up on the Energy meter
     });
+    r.debt = debtBefore + debtAdded;
     r.money = Math.max(0, r.money);
     r.stress = Math.max(0, Math.min(100, r.stress));
     r.energy = Math.max(0, Math.min(100, r.energy));
+
+    // What actually changed: cash fell only by what was in hand, and the
+    // shortfall shows up as debt instead of a cash figure that never happened.
+    const actual = { ...consequences, money: r.money - cashBefore };
+    if (debtAdded > 0) actual.debt = debtAdded; else delete actual.debt;
+
+    let moneyLine = null;
+    if (moneyCost > 0 && debtAdded > 0) {
+        moneyLine = `You had $${cashBefore}. This cost $${moneyCost}, so $${debtAdded} went on debt. Cash is now $${r.money} and you owe $${r.debt} in total.`;
+    } else if (moneyCost > 0) {
+        moneyLine = `This cost $${moneyCost} from your cash. You have $${r.money} left.`;
+    } else if (debtAdded > 0) {
+        moneyLine = `This put $${debtAdded} on debt. Cash is unchanged at $${r.money}. You now owe $${r.debt} in total.`;
+    }
+    return { cashBefore, cashAfter: r.money, debtBefore, debtAfter: r.debt, debtAdded, moneyCost, actual, moneyLine };
 }
 
 function makeDecision(index, timedOut = false) {
@@ -361,12 +433,13 @@ function makeDecision(index, timedOut = false) {
     const scenario = currentScenario();
     const decision = timedOut ? TIMEOUT_DECISION : scenario.decisions[index];
 
-    applyConsequences(decision.consequences);
+    const outcome = applyConsequences(decision.consequences);
     state.decisions.push({
         scenarioId: scenario.id,
         scenarioTitle: scenario.title,
         choice: decision.text,
-        consequences: decision.consequences,
+        consequences: outcome.actual,
+        moneyLine: outcome.moneyLine,
         timedOut
     });
 
@@ -400,12 +473,14 @@ function effectsHTML(consequences) {
 
 function showConsequenceFeedback(decision, timedOut) {
     const area = byId('feedback-area');
+    const record = lastDecision();
     area.innerHTML = `
         <div class="consequence-feedback card">
             <div class="card__body">
                 <h3 class="card-heading">What happened next</h3>
                 <p class="feedback-lead">${timedOut ? escapeHTML(TIMEOUT_NOTE) : `You chose: “${escapeHTML(decision.text)}”`}</p>
-                ${effectsHTML(decision.consequences)}
+                ${record && record.moneyLine ? `<p class="money-line">${escapeHTML(record.moneyLine)}</p>` : ''}
+                ${effectsHTML(record ? record.consequences : decision.consequences)}
                 <button type="button" class="btn btn--primary btn--lg" data-action="continue-reflection" id="continue-reflection">Continue to reflection</button>
             </div>
         </div>`;
@@ -572,6 +647,7 @@ function showEducationalContent() {
         html += `
             <div class="decision-summary">
                 <p><strong>${escapeHTML(d.scenarioTitle)}:</strong> ${escapeHTML(d.choice)}${d.timedOut ? ' <span class="tag-note">timer ran out</span>' : ''}</p>
+                ${d.moneyLine ? `<p class="consequences-mini">${escapeHTML(d.moneyLine)}</p>` : ''}
                 <p class="consequences-mini">${escapeHTML(effectSummary(d.consequences))}</p>
                 ${answered.length ? `<details class="cycle-details"><summary>Your reflection (${answered.length} of 4 stages)</summary>
                     <dl class="cycle-list">${reflections.map(r => `<dt>${escapeHTML(r.stageName)}</dt><dd>${r.skipped ? '<em>Skipped</em>' : escapeHTML(r.answer)}</dd>`).join('')}</dl></details>` : '<p class="consequences-mini">Reflection skipped.</p>'}
@@ -592,6 +668,7 @@ function buildReport() {
     const lines = ['SCARCITY IN PLAY — THE BANDWIDTH TAX SIMULATION', `Family scenario: ${family ? family.title : 'not chosen'}`, `Saved: ${new Date().toLocaleString()}`, `Decisions made: ${state.decisions.length - counts.timedOut} of ${state.decisions.length} (no decision made: ${counts.timedOut})`, `Reflection prompts answered: ${counts.answered} of ${counts.answered + counts.skipped} (skipped: ${counts.skipped})`, ''];
     state.decisions.forEach(d => {
         lines.push(`SCENARIO: ${d.scenarioTitle}`, `Choice: ${d.choice}${d.timedOut ? ' (timer ran out)' : ''}`, `Effects: ${effectSummary(d.consequences) || 'none'}`);
+        if (d.moneyLine) lines.push(d.moneyLine);
         state.reflections.filter(r => r.scenarioId === d.scenarioId).forEach(r => {
             lines.push('', `  [${r.stageName}]`, `  Prompt: ${r.prompt}`, `  Answer: ${r.skipped ? '(skipped)' : r.answer}`);
         });
@@ -655,6 +732,22 @@ function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+/* ---------- Floating jump buttons: one fixed pair for the whole app ---------- */
+function updateJumpButtons() {
+    const wrap = byId('jump-buttons');
+    if (!wrap) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const y = window.scrollY || 0;
+    wrap.hidden = maxScroll <= 0 || y <= 200;              // only once the page has scrolled
+    byId('jump-top').hidden = y <= 0;                       // at the very top, hide ↑
+    byId('jump-bottom').hidden = y >= maxScroll - 2;        // at the very bottom, hide ↓
+}
+function jumpTo(top) {
+    window.scrollTo({ top: top ? 0 : document.documentElement.scrollHeight, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+}
+window.addEventListener('scroll', updateJumpButtons, { passive: true });
+window.addEventListener('resize', updateJumpButtons);
+
 /* ---------- Wiring: every control is bound exactly once, here ---------- */
 const ACTIONS = {
     'start': () => showScreen('family-selection'),
@@ -664,6 +757,8 @@ const ACTIONS = {
         const current = document.documentElement.getAttribute('data-color-scheme') || 'light';
         applyTheme(current === 'dark' ? 'light' : 'dark');
     },
+    'jump-top': () => jumpTo(true),
+    'jump-bottom': () => jumpTo(false),
     'continue-family': () => { if (state.family) startScenario(); },
     'continue-reflection': () => startReflection(),
     'prev-stage': () => { saveDraft(); goToStage(-1); },
@@ -712,6 +807,7 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
 
 // Theme: apply the saved choice (or the system preference) before first paint matters
 initTheme();
+updateJumpButtons();
 
 // Offline: install the service worker so the simulation works after one visit
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

@@ -7,7 +7,7 @@
     <meta name="description" content="An interactive simulation of the daily trade-offs faced by Singapore's lowest-income families, built around Kolb's experiential learning cycle. Inspired by MSc studies in International Social and Public Policy at LSE.">
     <meta name="theme-color" content="#fcfcf9">
     <meta property="og:title" content="Scarcity in Play: The Bandwidth Tax Simulation">
-    <meta property="og:description" content="Three everyday situations, a timer, and four moments of reflection: what does financial stress do to decision-making? An interactive simulation for workshops, classrooms and policy audiences.">
+    <meta property="og:description" content="Five everyday situations, a timer, and four moments of reflection: what does financial stress do to decision-making? An interactive simulation for workshops, classrooms and policy audiences.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="assets/banner.png">
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
@@ -291,15 +291,16 @@
                 <div class="how-it-works" aria-labelledby="how-title">
                     <h2 id="how-title" class="t-3">How it works</h2>
                     <ol class="how-steps">
-                        <li><strong>Decide</strong><span>Face three everyday situations, each with a timer.</span></li>
+                        <li><strong>Decide</strong><span>Face five everyday situations, each with a timer.</span></li>
                         <li><strong>Reflect</strong><span>After each one, move through four short prompts based on Kolb's learning cycle.</span></li>
                         <li><strong>Discuss</strong><span>Compare perspectives and find real support in Singapore.</span></li>
                     </ol>
                 </div>
 
                 <div class="game-info">
-                    <p><strong>Time:</strong> about 10 to 15 minutes</p>
+                    <p><strong>Time:</strong> about 15 to 20 minutes</p>
                     <p><strong>Learning approach:</strong> Kolb's experiential learning cycle (experience, observe, connect to ideas, experiment)</p>
+                    <p><strong>Money:</strong> one budget for the whole game. If a choice costs more than the cash you have, the rest goes on debt. Cash never goes below $0.</p>
                     <p class="disclaimer">This simulation simplifies complex realities. It aims to build understanding, not perpetuate stereotypes. You can skip any reflection question.</p>
                 </div>
 
@@ -318,7 +319,7 @@
                         <h2 class="t-4">Single Parent</h2>
                         <p>Managing alone with two children while working part-time</p>
                         <div class="starting-resources">
-                            <span class="resource">💰 $200 for the week</span>
+                            <span class="resource">💰 $200 until payday</span>
                             <span class="resource">⚡ 60% Energy</span>
                             <span class="resource">🤝 Limited Support</span>
                         </div>
@@ -330,7 +331,7 @@
                         <h2 class="t-4">Sandwich Generation</h2>
                         <p>Caring for aging parents while raising teenagers</p>
                         <div class="starting-resources">
-                            <span class="resource">💰 $300 for the week</span>
+                            <span class="resource">💰 $300 until payday</span>
                             <span class="resource">⚡ 50% Energy</span>
                             <span class="resource">🤝 Some Support</span>
                         </div>
@@ -342,7 +343,7 @@
                         <h2 class="t-4">Large Family</h2>
                         <p>Two parents with four children in rental housing</p>
                         <div class="starting-resources">
-                            <span class="resource">💰 $250 for the week</span>
+                            <span class="resource">💰 $250 until payday</span>
                             <span class="resource">⚡ 55% Energy</span>
                             <span class="resource">🤝 Moderate Support</span>
                         </div>
@@ -355,6 +356,7 @@
                 <button class="btn btn--primary btn--lg" id="family-continue-btn" data-action="continue-family" disabled aria-describedby="family-hint">Continue to Scenarios</button>
             </div>
             <p class="hint" id="family-hint">Choose a family to continue.</p>
+            <p class="hint">This money is all you have until payday, and it carries through all five situations. If a choice costs more than your cash, the rest goes on debt.</p>
         </section>
 
         <!-- Game Play Screen -->
@@ -374,6 +376,10 @@
                 <div class="resource-item">
                     <span class="resource-label">Money</span>
                     <span id="money-display" class="resource-value">$0</span>
+                </div>
+                <div class="resource-item">
+                    <span class="resource-label">Debt</span>
+                    <span id="debt-display" class="resource-value">$0</span>
                 </div>
                 <div class="resource-item">
                     <span class="resource-label" id="stress-label">Stress</span>
@@ -461,7 +467,7 @@
                     <button class="btn btn--outline" data-action="skip-stage" id="skip-stage">Skip this question</button>
                     <button class="btn btn--primary" data-action="next-stage" id="next-reflection">Next</button>
                 </div>
-                <p class="skip-all"><button class="link-btn" data-action="skip-reflection">Skip all reflection for this scenario</button></p>
+                <p class="skip-all"><button class="btn btn--outline btn--full-width" data-action="skip-reflection" id="skip-reflection">Skip all reflection for this scenario</button></p>
             </div>
         </section>
 
@@ -693,6 +699,12 @@
         <p><strong>Scarcity in Play: The Bandwidth Tax Simulation.</strong> Created by Suhaimi Bin Zainal Shah, inspired by MSc studies in International Social and Public Policy at the London School of Economics and Political Science. This is an independent project, not an LSE project.</p>
         <p>Code under the MIT Licence; scenario and learning content under CC BY 4.0. Your answers stay on this device. <a href="https://suhaimizs.itch.io/the-b10-simulation">Play it on itch.io</a>.</p>
     </footer>
+
+    <!-- Floating jump buttons: one pair for the whole app, shown after scrolling -->
+    <div class="jump-buttons" id="jump-buttons" role="group" aria-label="Jump to top or bottom" hidden>
+        <button type="button" class="jump-btn" id="jump-top" data-action="jump-top" aria-label="Jump to top">↑</button>
+        <button type="button" class="jump-btn" id="jump-bottom" data-action="jump-bottom" aria-label="Jump to bottom">↓</button>
+    </div>
 
     <script src="app.js"></script>
 </body>
