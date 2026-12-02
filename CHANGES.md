@@ -1,3 +1,15 @@
+# What changed in v8
+
+## Added — the end now shows where the family ended up (Suhaimi asked for it)
+- **"Where you ended up" at the top of the end screen.** The summary used to list decisions and reflections only, so a player finished without seeing the money. It now opens with the totals: what the family started with, cash left, debt owed, cash spent, and final stress and energy. Cash left is green when something was kept back, amber when it was all spent but no debt was taken on, and red when the family ended in debt; debt is green at $0 and red when owed. The same totals are in the downloaded, printed and emailed report, so the record a facilitator keeps matches what the player saw.
+
+## Changed — money now shows green, amber or red (Suhaimi asked for it)
+- **The money line after each decision is coloured by what happened.** Green when the family's money improves, amber when the choice neither helps nor harms it, red when it worsens (cash spent or debt taken on). The same colours apply to each decision's money line on the end screen. Cash can only fall in this game, so green is the rule for a future option that pays the family back.
+- **A free choice now says so.** A choice that costs nothing used to show no Money row at all, which read as if money had not been considered. Money now always gets a row: "$0, no change" in amber. Debt still only appears when it moves.
+
+## Changed — "Multiplayer Discussions" is now "Group Discussion" (Suhaimi asked for it)
+- **The name no longer sounds like an online game.** "Multiplayer" made it sound as if players join over a network and a server captures what they say. The screen is an in-person discussion around one device: four stakeholder perspectives, talked through out loud. The button now says "Discuss together as a group", the screen is titled "Group Discussion", and a line under the title says so plainly: this is a face-to-face discussion around one screen, not an online game, and nothing said is recorded or sent to a server. The picture was renamed to match, and the service worker cache is bumped to `scarcity-in-play-v5` so devices replace their offline copy. Nothing about the content changed. The export already said "Your answers stay on this device. Nothing is sent anywhere unless you choose to email it." — that line stays, and the footer says the same.
+
 # What changed in v7
 
 ## Changed — the money is now one live budget (Suhaimi asked for it)

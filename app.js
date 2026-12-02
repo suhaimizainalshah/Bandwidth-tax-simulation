@@ -413,6 +413,13 @@ function applyConsequences(consequences) {
     const actual = { ...consequences, money: r.money - cashBefore };
     if (debtAdded > 0) actual.debt = debtAdded; else delete actual.debt;
 
+    // Money tone: green when the family's money improves, yellow when the
+    // choice neither helps nor harms it, red when it worsens (cash spent
+    // or debt taken on). Cash can only fall in this game, so green is the
+    // rule for a future option that pays the family back.
+    const moneyTone = (r.money > cashBefore || r.debt < debtBefore) ? 'good'
+        : (r.money === cashBefore && debtAdded === 0) ? 'neutral' : 'bad';
+
     let moneyLine = null;
     if (moneyCost > 0 && debtAdded > 0) {
         moneyLine = `You had $${cashBefore}. This cost $${moneyCost}, so $${debtAdded} went on debt. Cash is now $${r.money} and you owe $${r.debt} in total.`;
@@ -421,7 +428,7 @@ function applyConsequences(consequences) {
     } else if (debtAdded > 0) {
         moneyLine = `This put $${debtAdded} on debt. Cash is unchanged at $${r.money}. You now owe $${r.debt} in total.`;
     }
-    return { cashBefore, cashAfter: r.money, debtBefore, debtAfter: r.debt, debtAdded, moneyCost, actual, moneyLine };
+    return { cashBefore, cashAfter: r.money, debtBefore, debtAfter: r.debt, debtAdded, moneyCost, actual, moneyLine, moneyTone };
 }
 
 function makeDecision(index, timedOut = false) {
@@ -440,6 +447,7 @@ function makeDecision(index, timedOut = false) {
         choice: decision.text,
         consequences: outcome.actual,
         moneyLine: outcome.moneyLine,
+        moneyTone: outcome.moneyTone,
         timedOut
     });
 
@@ -456,6 +464,9 @@ function makeDecision(index, timedOut = false) {
 }
 
 function effectRow(key, value) {
+    if (value === 0) {
+        return `<li class="effect effect--neutral"><span class="effect-arrow" aria-hidden="true">\u2013</span> <span class="effect-name">${EFFECT_LABELS[key] || key}</span> <span class="effect-amount">$0</span> <span class="effect-word">no change</span></li>`;
+    }
     const good = BAD_WHEN_UP.has(key) ? value < 0 : value > 0;
     const arrow = value > 0 ? '▲' : '▼';
     const amount = (key === 'money' || key === 'debt') ? `${value > 0 ? '+' : '−'}$${Math.abs(value)}` : signed(value);
@@ -463,7 +474,7 @@ function effectRow(key, value) {
 }
 
 function effectsHTML(consequences) {
-    const entries = Object.entries(consequences).filter(([, v]) => v !== 0);
+    const entries = Object.entries(consequences).filter(([k, v]) => v !== 0 || k === 'money');
     const meters = entries.filter(([k]) => METER_KEYS.includes(k));
     const wider = entries.filter(([k]) => !METER_KEYS.includes(k));
     return `
@@ -479,7 +490,7 @@ function showConsequenceFeedback(decision, timedOut) {
             <div class="card__body">
                 <h3 class="card-heading">What happened next</h3>
                 <p class="feedback-lead">${timedOut ? escapeHTML(TIMEOUT_NOTE) : `You chose: “${escapeHTML(decision.text)}”`}</p>
-                ${record && record.moneyLine ? `<p class="money-line">${escapeHTML(record.moneyLine)}</p>` : ''}
+                ${record && record.moneyLine ? `<p class="money-line money-line--${record.moneyTone || 'neutral'}">${escapeHTML(record.moneyLine)}</p>` : ''}
                 ${effectsHTML(record ? record.consequences : decision.consequences)}
                 <button type="button" class="btn btn--primary btn--lg" data-action="continue-reflection" id="continue-reflection">Continue to reflection</button>
             </div>
@@ -637,17 +648,42 @@ function effectSummary(consequences) {
         .map(([k, v]) => `${EFFECT_LABELS[k] || k} ${(k === 'money' || k === 'debt') ? (v > 0 ? '+' : '−') + '$' + Math.abs(v) : signed(v)}`).join(', ');
 }
 
+/* Where the family ended up: cash left, debt owed, what the game cost. */
+function moneySummary() {
+    const family = gameData.familyTypes.find(f => f.id === state.family);
+    const start = family ? family.startingResources.money : 0;
+    const r = state.resources;
+    return { start, cash: r.money, debt: r.debt || 0, cashSpent: start - r.money, stress: r.stress, energy: r.energy };
+}
+function moneySummaryHTML() {
+    const m = moneySummary();
+    const cashTone = m.debt > 0 ? 'bad' : (m.cash > 0 ? 'good' : 'neutral');
+    const cashWord = m.debt > 0 ? 'in debt' : (m.cash > 0 ? 'kept back' : 'spent it all');
+    const debtTone = m.debt > 0 ? 'bad' : 'good';
+    return `
+        <div class="money-summary card"><div class="card__body">
+            <h3 class="t-4">Where you ended up</h3>
+            <p class="money-summary-line">You started with $${m.start}. You spent $${m.cashSpent} of it, and took on $${m.debt} of debt.</p>
+            <ul class="effects">
+                <li class="effect effect--${cashTone}"><span class="effect-arrow" aria-hidden="true">${m.cash > 0 ? '\u25b2' : '\u2013'}</span> <span class="effect-name">Cash left</span> <span class="effect-amount">$${m.cash}</span> <span class="effect-word">${cashWord}</span></li>
+                <li class="effect effect--${debtTone}"><span class="effect-arrow" aria-hidden="true">${m.debt > 0 ? '\u25b2' : '\u2013'}</span> <span class="effect-name">Debt owed</span> <span class="effect-amount">$${m.debt}</span> <span class="effect-word">${m.debt > 0 ? 'owed' : 'none'}</span></li>
+                <li class="effect"><span class="effect-name">Stress</span> <span class="effect-amount">${m.stress}%</span></li>
+                <li class="effect"><span class="effect-name">Energy</span> <span class="effect-amount">${m.energy}%</span></li>
+            </ul>
+        </div></div>`;
+}
+
 function showEducationalContent() {
     stopTimer();
     const summary = byId('decision-patterns');
-    let html = '<h3 class="t-4">Your decisions and your learning cycle</h3>';
+    let html = moneySummaryHTML() + '<h3 class="t-4">Your decisions and your learning cycle</h3>';
     state.decisions.forEach(d => {
         const reflections = state.reflections.filter(r => r.scenarioId === d.scenarioId);
         const answered = reflections.filter(r => !r.skipped);
         html += `
             <div class="decision-summary">
                 <p><strong>${escapeHTML(d.scenarioTitle)}:</strong> ${escapeHTML(d.choice)}${d.timedOut ? ' <span class="tag-note">timer ran out</span>' : ''}</p>
-                ${d.moneyLine ? `<p class="consequences-mini">${escapeHTML(d.moneyLine)}</p>` : ''}
+                ${d.moneyLine ? `<p class="consequences-mini money-line money-line--${d.moneyTone || 'neutral'}">${escapeHTML(d.moneyLine)}</p>` : ''}
                 <p class="consequences-mini">${escapeHTML(effectSummary(d.consequences))}</p>
                 ${answered.length ? `<details class="cycle-details"><summary>Your reflection (${answered.length} of 4 stages)</summary>
                     <dl class="cycle-list">${reflections.map(r => `<dt>${escapeHTML(r.stageName)}</dt><dd>${r.skipped ? '<em>Skipped</em>' : escapeHTML(r.answer)}</dd>`).join('')}</dl></details>` : '<p class="consequences-mini">Reflection skipped.</p>'}
@@ -665,7 +701,8 @@ function showEducationalContent() {
 function buildReport() {
     const family = gameData.familyTypes.find(f => f.id === state.family);
     const counts = sessionCounts();
-    const lines = ['SCARCITY IN PLAY — THE BANDWIDTH TAX SIMULATION', `Family scenario: ${family ? family.title : 'not chosen'}`, `Saved: ${new Date().toLocaleString()}`, `Decisions made: ${state.decisions.length - counts.timedOut} of ${state.decisions.length} (no decision made: ${counts.timedOut})`, `Reflection prompts answered: ${counts.answered} of ${counts.answered + counts.skipped} (skipped: ${counts.skipped})`, ''];
+    const m = moneySummary();
+    const lines = ['SCARCITY IN PLAY — THE BANDWIDTH TAX SIMULATION', `Family scenario: ${family ? family.title : 'not chosen'}`, `Saved: ${new Date().toLocaleString()}`, `Decisions made: ${state.decisions.length - counts.timedOut} of ${state.decisions.length} (no decision made: ${counts.timedOut})`, `Reflection prompts answered: ${counts.answered} of ${counts.answered + counts.skipped} (skipped: ${counts.skipped})`, `Started with: $${m.start}`, `Cash left: $${m.cash}`, `Debt owed: $${m.debt}`, `Cash spent: $${m.cashSpent}`, `Final stress: ${m.stress}%`, `Final energy: ${m.energy}%`, ''];
     state.decisions.forEach(d => {
         lines.push(`SCENARIO: ${d.scenarioTitle}`, `Choice: ${d.choice}${d.timedOut ? ' (timer ran out)' : ''}`, `Effects: ${effectSummary(d.consequences) || 'none'}`);
         if (d.moneyLine) lines.push(d.moneyLine);
@@ -765,7 +802,7 @@ const ACTIONS = {
     'next-stage': () => { saveDraft(); goToStage(1); },
     'skip-stage': () => { saveDraft(true); goToStage(1); },
     'skip-reflection': () => skipAllReflection(),
-    'show-multiplayer': () => showScreen('multiplayer'),
+    'show-group-discussion': () => showScreen('group-discussion'),
     'show-resources': () => showScreen('support-resources'),
     'restart': () => restartGame(),
     'download-text': () => downloadText(),

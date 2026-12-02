@@ -41,7 +41,7 @@ See [FACILITATOR.md](FACILITATOR.md) for the full run-of-show. In short:
 3. **Debrief (20–30 minutes).** The heart of the session. The app ends with stakeholder perspectives and a collaborative solution workshop; the facilitator's question is: *"Was there a moment where the choice that felt smartest for your family was also the one that would have hurt someone else the most — and what does that tell us about how real decisions get made?"*
 4. **Close (5 minutes).** Point to the real support resources in the app (ComCare, Family Service Centres, ComLink+, SkillsFuture) and the emergency contacts.
 
-Group size: works for one person alone, and for rooms of any size if players work in pairs or small groups around one device each. For larger rooms, run the multiplayer discussion screen as a whole-group activity.
+Group size: works for one person alone, and for rooms of any size if players work in pairs or small groups around one device each. For larger rooms, run the group discussion screen as a whole-group activity.
 
 ## The money model
 

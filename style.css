@@ -1017,12 +1017,12 @@ body {
 }
 
 /* Multiplayer Screen Styles */
-.multiplayer-header {
+.group-discussion-header {
     text-align: center;
     margin-bottom: var(--space-32);
 }
 
-.multiplayer-image {
+.group-discussion-image {
     width: 100%;
     max-width: 600px;
     height: auto;
@@ -1424,7 +1424,7 @@ body {
 
 /* Multiplayer image + export */
 .media-figure { margin: var(--space-16) auto 0; max-width: 600px; }
-.multiplayer-image { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-top: 0; }
+.group-discussion-image { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-top: 0; }
 .media-figure figcaption { margin-top: var(--space-8); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 .export-block { margin-bottom: var(--space-32); }
 .privacy-note { color: var(--color-text-secondary); }
@@ -1567,6 +1567,20 @@ html {
     border-left: 4px solid var(--color-primary);
     border-radius: var(--radius-sm);
 }
+
+/* Money tone: green when the family's money improves, amber when a choice
+   neither helps nor harms it, red when it worsens. */
+.money-line--good { border-left-color: var(--color-success); }
+.money-line--neutral { border-left-color: var(--color-warning); }
+.money-line--bad { border-left-color: var(--color-error); }
+
+/* Neutral effect row: amber, for a $0 change that is still worth stating. */
+.effect--neutral { border-left-color: var(--color-warning); }
+.effect--neutral .effect-arrow { color: var(--color-warning); }
+
+/* Finale money summary: the card sits above the decision-by-decision list. */
+.money-summary { margin-bottom: var(--space-16); }
+.money-summary-line { font-weight: 600; }
 
 /* Skip-all is a proper button now, not a quiet link */
 .skip-all { margin: var(--space-12) 0 0; }
