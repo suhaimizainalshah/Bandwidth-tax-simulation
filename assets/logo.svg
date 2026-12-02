@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Scarcity in Play logo: three bars narrowing, like bandwidth under pressure">
+  <title>Scarcity in Play</title>
+  <!-- Three bars narrowing left to right: the band of attention and money getting tighter. -->
+  <rect x="12" y="26" width="96" height="16" rx="8" fill="#21808d"/>
+  <rect x="12" y="52" width="64" height="16" rx="8" fill="#13343b"/>
+  <rect x="12" y="78" width="32" height="16" rx="8" fill="#c99a2b"/>
+</svg>
