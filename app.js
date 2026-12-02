@@ -88,10 +88,11 @@ const gameData = {
             title: 'Morning Rush',
             description: "It's 7:30 AM and you need to get everyone ready for the day",
             timeLimit: 90,
+            startingMoney: null, // the family's money for the week (set when the family is chosen)
             situation: "Your alarm didn't go off. Your youngest child is sick and doesn't want to go to school. You have an important meeting at 9 AM that you can't miss, and the childcare centre just called to say they won't accept sick children today.",
             decisions: [
                 { text: 'Take sick child to work and hope they stay quiet', consequences: { stress: 15, work: -5, childWelfare: -10, money: 0 } },
-                { text: 'Stay home with child and miss the meeting', consequences: { stress: 20, work: -15, childWelfare: 5, money: -50 } },
+                { text: 'Stay home with child and miss the meeting (a day\'s lost pay)', consequences: { stress: 20, work: -15, childWelfare: 5, money: -50 } },
                 { text: 'Ask neighbour for last-minute help', consequences: { stress: 10, work: 0, childWelfare: 0, money: 0, socialDebt: 5 } },
                 { text: 'Send child to school anyway and hope for the best', consequences: { stress: 25, work: 0, childWelfare: -15, money: 0 } }
             ],
@@ -107,15 +108,16 @@ const gameData = {
             title: 'Unexpected Crisis',
             description: 'A sudden emergency tests your ability to cope',
             timeLimit: 120,
-            situation: "Your refrigerator just broke down and all your food for the week has spoiled. It's Friday evening, you get paid on Monday, and you have $30 left until then. The repair will cost $200 or a new fridge costs $800.",
+            startingMoney: 30, // what is left until payday on Monday
+            situation: "Your refrigerator just broke down and all your food for the week has spoiled. It's Friday evening, you get paid on Monday, and you have {money} left until then. The repair will cost $200, and no one can come until Monday, so that waits. This weekend is only about eating.",
             decisions: [
-                { text: 'Use credit card to buy takeaway for the weekend', consequences: { stress: 10, money: -80, health: -5, debt: 10 } },
-                { text: 'Visit food bank and eat minimally until Monday', consequences: { stress: 15, money: 5, health: -10, pride: -10 } },
+                { text: 'Use credit card to buy takeaway for the weekend', consequences: { stress: 10, money: 0, health: -5, debt: 80 } },
+                { text: 'Visit food bank and eat minimally until Monday', consequences: { stress: 15, money: 0, health: -10, pride: -10 } },
                 { text: 'Ask family/friends for help with food', consequences: { stress: 20, money: 0, health: 0, socialDebt: 15 } },
                 { text: "Skip meals and prioritise children's food only", consequences: { stress: 30, money: 0, health: -20, childWelfare: 5 } }
             ],
             kolb: {
-                concrete_experience: 'You chose to “{choice}”. What went through your mind when you read that you had $30 left until Monday?',
+                concrete_experience: 'You chose to “{choice}”. What went through your mind when you read that you had {money} left until Monday?',
                 reflective_observation: 'Some costs here are not on any price tag: pride, health, debt, owing a favour. Which hidden costs did you notice in your choice, and in the options you passed over?',
                 abstract_conceptualization: 'How does fixing today\'s emergency crowd out planning for next week? Think about tunnelling, and the difference between a one-off shock and an ongoing squeeze.',
                 active_experimentation: 'What kind of safety net could turn a broken fridge into a small problem instead of a crisis (a savings buffer, an emergency fund, ComCare, neighbours)? What would you try or speak up for, and who needs to act?'
@@ -126,12 +128,13 @@ const gameData = {
             title: 'Resource Allocation',
             description: 'You have limited resources and multiple needs',
             timeLimit: 100,
-            situation: "It's end of month and you have $100 left. Your child needs new school shoes ($60), electricity bill is overdue ($80), you need medication ($45), and you haven't bought groceries yet ($120 needed).",
+            startingMoney: 100, // what is left at the end of the month
+            situation: "It's end of month and you have {money} left. Your child needs new school shoes ($60), the electricity bill is overdue ($80), you need medication ($45), and you haven't bought groceries yet ($120 needed). That's $305 of needs against {money} — something has to wait.",
             decisions: [
-                { text: "Buy child's shoes first, they're being teased at school", consequences: { childWelfare: 10, money: -60, health: -10, stress: 15 } },
-                { text: 'Pay electricity bill to avoid disconnection', consequences: { money: -80, stress: 20, childWelfare: -5, health: -5 } },
-                { text: 'Get medication, your health is priority', consequences: { health: 10, money: -45, stress: 10, childWelfare: -5 } },
-                { text: 'Split money across all needs partially', consequences: { money: -100, stress: 25, health: -10, childWelfare: -10 } }
+                { text: "Buy child's shoes first, they're being teased at school", consequences: { childWelfare: 10, money: -60, stress: 15 } },
+                { text: 'Pay electricity bill to avoid disconnection', consequences: { money: -80, stress: 20 } },
+                { text: 'Get medication, your health is priority', consequences: { health: 10, money: -45, stress: 10 } },
+                { text: 'Split money across all needs partially', consequences: { money: -100, stress: 25 } }
             ],
             kolb: {
                 concrete_experience: 'You chose to “{choice}”. How did it feel to let one need win while the others had to wait?',
@@ -161,6 +164,7 @@ function freshState() {
     return {
         family: null,
         scenarioIndex: 0,
+        scenarioStartMoney: 0, // money at the start of the current situation (for {money} in prompts)
         resources: { money: 0, stress: 0, energy: 100, support: 0 },
         decisions: [],          // one entry per scenario
         drafts: {},             // drafts[scenarioId][stageId] = { text, skipped }
@@ -295,9 +299,16 @@ function startScenario() {
     const scenario = currentScenario();
     state.locked = false;
 
+    // Each situation starts with its own money: the family's money for the
+    // week in the first, $30 in the second, $100 in the third. The three
+    // situations are separate moments, not one running budget, so the meter
+    // always matches what the situation text says.
+    if (typeof scenario.startingMoney === 'number') state.resources.money = scenario.startingMoney;
+    state.scenarioStartMoney = state.resources.money;
+
     byId('scenario-title').textContent = scenario.title;
     byId('scenario-description').textContent = scenario.description;
-    byId('situation-text').textContent = scenario.situation;
+    byId('situation-text').textContent = scenario.situation.replaceAll('{money}', `$${state.resources.money}`);
     byId('feedback-area').innerHTML = '';
 
     // Close the Kolb loop: bring the last experiment forward
@@ -374,7 +385,7 @@ function makeDecision(index, timedOut = false) {
 function effectRow(key, value) {
     const good = BAD_WHEN_UP.has(key) ? value < 0 : value > 0;
     const arrow = value > 0 ? '▲' : '▼';
-    const amount = key === 'money' ? `${value > 0 ? '+' : '−'}$${Math.abs(value)}` : signed(value);
+    const amount = (key === 'money' || key === 'debt') ? `${value > 0 ? '+' : '−'}$${Math.abs(value)}` : signed(value);
     return `<li class="effect ${good ? 'effect--good' : 'effect--bad'}"><span class="effect-arrow" aria-hidden="true">${arrow}</span> <span class="effect-name">${EFFECT_LABELS[key] || key}</span> <span class="effect-amount">${amount}</span> <span class="effect-word">${good ? 'better' : 'worse'}</span></li>`;
 }
 
@@ -423,7 +434,7 @@ function startReflection() {
 function personalise(text) {
     const d = lastDecision();
     const choice = d && d.timedOut ? 'make no decision, because time ran out' : (d ? d.choice : 'decide');
-    return text.replace('{choice}', choice);
+    return text.replace('{choice}', choice).replaceAll('{money}', `$${state.scenarioStartMoney}`);
 }
 
 function renderStage() {
@@ -511,7 +522,7 @@ function finishScenarioReflection() {
             scenarioTitle: scenario.title,
             stageId: stage.id,
             stageName: stage.name,
-            prompt: scenario.kolb[stage.id].replace('{choice}', decision ? decision.choice : ''),
+            prompt: scenario.kolb[stage.id].replace('{choice}', decision ? decision.choice : '').replaceAll('{money}', `$${state.scenarioStartMoney}`),
             answer: draft.text,
             skipped: draft.skipped
         });
@@ -548,7 +559,7 @@ function sessionCounts() {
 
 function effectSummary(consequences) {
     return Object.entries(consequences).filter(([, v]) => v !== 0)
-        .map(([k, v]) => `${EFFECT_LABELS[k] || k} ${k === 'money' ? (v > 0 ? '+' : '−') + '$' + Math.abs(v) : signed(v)}`).join(', ');
+        .map(([k, v]) => `${EFFECT_LABELS[k] || k} ${(k === 'money' || k === 'debt') ? (v > 0 ? '+' : '−') + '$' + Math.abs(v) : signed(v)}`).join(', ');
 }
 
 function showEducationalContent() {

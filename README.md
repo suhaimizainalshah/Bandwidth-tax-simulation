@@ -7,7 +7,7 @@
 
 **Three everyday situations, a timer, and four moments of reflection: what does financial stress do to decision-making?**
 
-*Scarcity in Play* is an interactive simulation of the daily trade-offs faced by Singapore's B10 families — the bottom 10% of households by income. You play a parent with too little money, too little time and too little energy, and you have to choose: the sick child or the meeting, the fridge or the rent, the shoes or the electricity bill. After each situation you reflect through Kolb's experiential learning cycle, and at the end you see real support available in Singapore.
+*Scarcity in Play* is an interactive simulation of the daily trade-offs faced by Singapore's B10 families — the bottom 10% of households by income. You play a parent with too little money, too little time and too little energy, and you have to choose: the sick child or the meeting, the credit card or the food bank, the shoes or the electricity bill. After each situation you reflect through Kolb's experiential learning cycle, and at the end you see real support available in Singapore.
 
 It takes about 10 to 15 minutes to play, and about 20 to 30 minutes to debrief properly.
 
@@ -59,7 +59,7 @@ Everything a facilitator might want to change lives in `app.js`, near the top:
 
 - `TIMEOUT_DECISION` — what is recorded when the timer runs out.
 - `KOLB_STAGES` — stage names, cues, sentence starters, keywords and the extra questions.
-- `gameData.scenarios` — the three situations, their time limits, their four decisions and consequences, and their four Kolb prompts. `{choice}` in a prompt is replaced with the player's choice.
+- `gameData.scenarios` — the three situations, their time limits, their four decisions and consequences, and their four Kolb prompts. `{choice}` in a prompt is replaced with the player's choice. `{money}` in a situation or a prompt is replaced with the amount of money that situation starts with. Each situation starts with its own amount — the family's money for the week in the first, $30 in the second, $100 in the third — so the three situations are separate moments, not one running budget, and the money meter always matches what the situation says.
 - `gameData.familyTypes` — the three family starting points (money, stress, energy, support).
 - `EFFECT_LABELS`, `METER_KEYS`, `BAD_WHEN_UP` — how consequences are labelled and whether an increase is good or bad.
 

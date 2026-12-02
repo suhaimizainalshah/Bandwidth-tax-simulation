@@ -7,7 +7,7 @@ A run-of-show for running *Scarcity in Play: The Bandwidth Tax Simulation* with 
 - **Check the links.** Open the support-resources screen and click the four links (ComCare via SupportGoWhere, Family Service Centres, ComLink+, SkillsFuture). Services move; a dead link on that screen is worse than no link. The phone numbers on the screen are: ComCare 1800-222-0000, national mindline 1771, SOS 1-767.
 - **Decide the setup.** One device per player is best. If devices are scarce, put players in pairs or threes around one device and let them argue about each choice — the argument *is* the learning.
 - **Project the welcome screen** while people settle. It explains the idea in two sentences.
-- **Know the arc.** Three situations, each timed (90, 120 and 100 seconds), each followed by four short reflection prompts. Then a research page, then stakeholder perspectives, then a collaborative solution workshop, then support resources.
+- **Know the arc.** Three situations, each timed (90, 120 and 100 seconds), each followed by four short reflection prompts. Each situation starts with its own amount of money — the family's money for the week in the first, $30 until Monday in the second, $100 at the end of the month in the third. The three situations are separate moments, not one running budget, so the money meter resets at each situation. Then a research page, then stakeholder perspectives, then a collaborative solution workshop, then support resources.
 
 ## Opening (2 minutes)
 

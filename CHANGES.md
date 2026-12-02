@@ -1,3 +1,17 @@
+# What changed in v6
+
+## Fixed — the money now adds up (Suhaimi spotted the contradiction)
+- **Per-situation starting money.** Money used to run continuously across all three situations from the family's starting amount, while the second situation said "you have $30 left" and the third said "you have $100 left" — so the meter (for example $210) contradicted the text. Each situation now starts with its own amount: the family's money for the week in the first, $30 in the second, $100 in the third. The meter is set to that amount at each situation start, and the situation text and the reflection prompts use it dynamically through a `{money}` placeholder. No hard-coded $30 or $100 remains in the game texts. The three situations are separate moments, not one running budget; the README, FACILITATOR.md and the family cards say so, and the cards now label the amount plainly as the family's money for the week.
+- **"Unexpected Crisis" reframed.** The repair costs $200 and no one can come until Monday, so that waits — the weekend is only about eating. The $800 new-fridge figure is gone: it was never a decision in the game and the amount is implausible in this context.
+- **Credit card now costs debt, not cash.** "Use credit card to buy takeaway" used to take $80 of cash from a family holding $30, which is impossible. It now costs nothing in cash and adds $80 of debt, and debt displays in dollars in the feedback ("Debt +$80") instead of a bare number.
+- **Food bank no longer pays you.** "Visit food bank" used to add $5 of money for no reason. Food at a food bank is free, so it now costs nothing and the $30 stays put.
+- **"Resource Allocation" effects now follow from the choice.** Buying shoes no longer costs health; paying the electricity bill no longer costs children's wellbeing or health; buying medication no longer costs children's wellbeing; splitting the money no longer costs health or children's wellbeing. Every remaining effect has a cause in the choice. The situation now states the total as well: $305 of needs ($60 + $80 + $45 + $120) against $100, so the shortfall is explicit.
+- **"Stay home" now says what it costs.** Staying home with the sick child costs a day's lost pay, and the option text now says so.
+- **README corrected.** The introduction used to offer "the fridge or the rent" as a choice; there is no rent decision in the game. It now reads "the credit card or the food bank".
+
+## Changed
+- Service worker cache bumped to `scarcity-in-play-v3`, so devices replace their offline copy.
+
 # What changed in v5
 
 ## Added
