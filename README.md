@@ -84,7 +84,7 @@ The support links and phone numbers live in `index.html` (the "Real Support Reso
 
 ## Acknowledgements
 
-Mullainathan, S., & Shafir, E. (2013). *Scarcity: Why Having Too Little Means So Much*. Kolb, D. A. (1984). *Experiential Learning: Experience as the Source of Learning and Development*. The Singapore support services named in the app are described on the official pages linked from it.
+Mullainathan, S., & Shafir, E. (2013). *Scarcity: Why Having Too Little Means So Much*. Kolb, D. A. (1984). *Experiential Learning: Experience as the Source of Learning and Development*. The Singapore support services named in the app are described on the official pages linked from it. The typeface is FK Grotesk Neue, loaded from Perplexity's font CDN.
 
 ## References
 
